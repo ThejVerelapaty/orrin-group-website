@@ -4,6 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Orrin Group | AI Automation Agency</title>
+        <script>
+            document.documentElement.classList.add("js")
+        </script>
         <meta name="description" content="Orrin Group is an AI automation agency in India building chatbots, voice agents and workflow automation for growing businesses.">
         <meta property="og:title" content="Orrin Group | AI Automation Agency">
         <meta property="og:description" content="Chatbots, voice agents and workflow automation for growing businesses.">
@@ -306,13 +309,100 @@
             }
 
             .big:after {
-                transform: scaleX(-1)
+                background: linear-gradient(90deg,#C9B175,transparent)
             }
 
             @keyframes f {
                 from {
                     opacity: 0;
                     transform: translateY(10px)
+                }
+            }
+
+            @keyframes up {
+                from {
+                    opacity: 0;
+                    transform: translateY(16px)
+                }
+            }
+
+            @keyframes grow {
+                from {
+                    transform: scaleX(0)
+                }
+            }
+
+            header .eye,header h1,header p {
+                animation: up .7s ease both
+            }
+
+            header h1 {
+                animation-delay: .1s
+            }
+
+            header p {
+                animation-delay: .25s
+            }
+
+            .ph {
+                animation: up .6s ease both
+            }
+
+            .ph:nth-child(1) {
+                animation-delay: .4s
+            }
+
+            .ph:nth-child(2) {
+                animation-delay: .5s
+            }
+
+            .ph:nth-child(3) {
+                animation-delay: .6s
+            }
+
+            .phases:before {
+                transform-origin: left;
+                animation: grow 1s ease .5s both
+            }
+
+            .js .rv {
+                opacity: 0;
+                transform: translateY(18px);
+                transition: opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s),border-color .2s
+            }
+
+            .js .rv.in {
+                opacity: 1;
+                transform: none
+            }
+
+            .pane-in {
+                animation: up .5s ease both
+            }
+
+            .big:before,.big:after {
+                transform-origin: right;
+                animation: grow .9s ease .25s both
+            }
+
+            .big:after {
+                transform-origin: left
+            }
+
+            .btn {
+                transition: background .2s,color .2s
+            }
+
+            .btn:hover {
+                background: #C9B175;
+                color: #0f0f0f
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                .js .rv {
+                    opacity: 1;
+                    transform: none;
+                    transition: none
                 }
             }
 
@@ -420,7 +510,7 @@
                             </ul>
                         </article>
                     </div>
-                    <p class="note"> Landing pages and websites offered if your system needs one. </p>
+                    <p class="note"> Landing pages and websites offered if your system needs one.</p>
                 </div>
             </section>
             <section>
@@ -551,13 +641,47 @@
             const t = [...document.querySelectorAll('.ph')];
             t.forEach(b => b.onclick = () => {
                 t.forEach(x => x.setAttribute('aria-selected', x === b));
-                [1, 2, 3].forEach(n => document.getElementById('p' + n).hidden = b.dataset.p != n);
+                [1, 2, 3].forEach(n => {
+                    const e = document.getElementById('p' + n)
+                      , show = b.dataset.p == n;
+                    e.hidden = !show;
+                    if (show) {
+                        e.classList.remove('pane-in');
+                        void e.offsetWidth;
+                        e.classList.add('pane-in')
+                    }
+                }
+                );
                 if (b.dataset.p != '1')
                     document.querySelector('#p' + b.dataset.p + ' .big').scrollIntoView({
                         block: 'nearest'
                     })
             }
             );
+            const items = [...document.querySelectorAll('#p1 section')].flatMap(sec => {
+                const l = [...sec.querySelectorAll('.eye,h2,.w>p,.card,.step,.btn,.note')];
+                l.forEach( (e, i) => {
+                    e.classList.add('rv');
+                    e.style.setProperty('--d', Math.min(i * .08, .5) + 's')
+                }
+                );
+                return l
+            }
+            );
+            if ('IntersectionObserver' in window) {
+                const o = new IntersectionObserver(es => es.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in');
+                        o.unobserve(e.target)
+                    }
+                }
+                ),{
+                    threshold: .15,
+                    rootMargin: '0px 0px -6% 0px'
+                });
+                items.forEach(e => o.observe(e))
+            } else
+                items.forEach(e => e.classList.add('in'));
         </script>
     </body>
 </html>
