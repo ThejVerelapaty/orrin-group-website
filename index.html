@@ -376,6 +376,10 @@
                 transform: none
             }
 
+            #p1,#p2,#p3 {
+                scroll-margin-top: 24px
+            }
+
             .pane-in {
                 animation: up .5s ease both
             }
@@ -510,7 +514,7 @@
                             </ul>
                         </article>
                     </div>
-                    <p class="note">We also build landing pages and websites when your system needs one.</p>
+                    <p class="note">Landing pages and websites offered if your system needs one.</p>
                 </div>
             </section>
             <section>
@@ -652,10 +656,9 @@
                     }
                 }
                 );
-                if (b.dataset.p != '1')
-                    document.querySelector('#p' + b.dataset.p + ' .big').scrollIntoView({
-                        block: 'nearest'
-                    })
+                document.getElementById('p' + b.dataset.p).scrollIntoView({
+                    block: 'start'
+                })
             }
             );
             const items = [...document.querySelectorAll('#p1 section')].flatMap(sec => {
